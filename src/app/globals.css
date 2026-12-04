@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-manrope);
+
+  --color-ink: #22211e;
+  --color-ink-soft: #3b3934;
+  --color-paper: #fcfcfa;
+  --color-mist: #f3f2ed;
+  --color-mist-deep: #eae7df;
+  --color-line: #e7e3db;
+  --color-muted: #736f68;
+  --color-muted-soft: #9a958c;
+  --color-teal: #078f94;
+  --color-teal-dark: #056e72;
+  --color-teal-soft: #e3f2f1;
+  --color-sand: #f0eadf;
+  --color-sand-deep: #bda981;
+  --color-danger: #a34a3a;
+  --color-success: #2f745d;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #e9e7e0;
+  --foreground: #22211e;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-height: 100%;
+  background: var(--background);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
+  min-height: 100%;
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+::selection {
+  background: #cde8e5;
+  color: #22211e;
+}
+
+:focus-visible {
+  outline: 2px solid #078f94;
+  outline-offset: 2px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes soft-pop {
+  0% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-sheet {
+  animation: sheet-up 220ms ease-out both;
+}
+
+.animate-fade {
+  animation: fade-in 180ms ease-out both;
+}
+
+.animate-pop {
+  animation: soft-pop 160ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
